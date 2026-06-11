@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UCENMLAES.Views.AddEditPersonPage"
+             Title="Persona">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Cerrar" Clicked="OnCancelClicked" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="Nombre" />
+            <Entry x:Name="NombreEntry" Placeholder="Nombre" />
+
+            <Label Text="Apellido" />
+            <Entry x:Name="ApellidoEntry" Placeholder="Apellido" />
+
+            <Label Text="Fecha de nacimiento" />
+            <DatePicker x:Name="FechaNacPicker" />
+
+            <Label Text="Correo" />
+            <Entry x:Name="CorreoEntry" Placeholder="Correo" Keyboard="Email" />
+
+            <Label Text="Teléfono" />
+            <Entry x:Name="TelefonoEntry" Placeholder="Teléfono" Keyboard="Telephone" />
+
+            <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                <Button Text="Guardar" Clicked="OnSaveClicked" />
+                <Button Text="Cancelar" Clicked="OnCancelClicked" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

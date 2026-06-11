@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UCENMLAES.Views.Listar_Personas"
+             Title="Listar Personas">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Añadir" Clicked="OnAddClicked"/>
+    </ContentPage.ToolbarItems>
+
+    <RefreshView x:Name="refreshView" IsRefreshing="False">
+        <CollectionView x:Name="personsCollection" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.LeftItems>
+                            <SwipeItems Mode="Reveal">
+                                <SwipeItem Text="Editar" BackgroundColor="LightBlue" Invoked="OnEditInvoked"/>
+                                <SwipeItem Text="Borrar" BackgroundColor="LightCoral" Invoked="OnDeleteInvoked"/>
+                            </SwipeItems>
+                        </SwipeView.LeftItems>
+                        <Grid Padding="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Detalles principales -->
+                            <StackLayout>
+                                <Label Text="{Binding FullName}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding fechaNac, StringFormat='Fecha de Nacimiento: {0:dd/MM/yyyy}'}" FontSize="14" />
+                                <Label Text="{Binding correo, StringFormat='Correo: {0}'}" FontSize="14" />
+                                <Label Text="{Binding telefono, StringFormat='Tel: {0}'}" FontSize="14" />
+                            </StackLayout>
+
+                            <!-- Acciones -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                <Button Text="Editar" Clicked="OnEditButtonClicked" HorizontalOptions="End" />
+                                <Button Text="Borrar" Clicked="OnDeleteButtonClicked" BackgroundColor="LightCoral" HorizontalOptions="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+
+</ContentPage>

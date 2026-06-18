@@ -11,6 +11,29 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="12">
 
+            <Label
+    Text="Fotografía"
+    FontAttributes="Bold"/>
+
+            <Frame
+    HeightRequest="220"
+    WidthRequest="220"
+    HorizontalOptions="Center">
+
+                <Image
+        x:Name="FotoImage"
+        Aspect="AspectFill"/>
+
+            </Frame>
+
+            <Button
+    Text="Seleccionar fotografía"
+    Clicked="OnSeleccionarFoto"/>
+
+            <Button
+    Text="Tomar foto"
+    Clicked="OnTomarFoto"/>
+
             <Label Text="Nombre" />
             <Entry x:Name="NombreEntry" Placeholder="Nombre" />
 
